@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.13.6
+### Security
+* The server file denylist is now enforced everywhere files are reached: reading file contents, downloading, listing directories (denylisted entries are hidden), deleting, creating directories, chmod, compressing (denylisted files and directories are left out of the archive) and over SFTP (open, list, rename/remove, setstat).
+* One-time download/upload tokens are remembered as used until they actually expire (at least 60 minutes), so a long-lived token can no longer be reused after the cache entry expired.
+* Server transfer tokens issued before Wings started are rejected, like the other one-time tokens.
+* `.properties` config files (e.g. `server.properties`) are parsed without `${...}` expansion, so such references in values are kept literally instead of being resolved.
+* Request error logs record only the request path, no longer the query string (which can contain tokens).
+* Archives in lzip format are refused for decompression and space checks.
+
 ## v1.13.5.1
 ### Changed
 * The Go module path is now `github.com/emeraldhost/wings`, matching the repository. No functional changes; builds that set `system.Version` via ldflags must use `-X github.com/emeraldhost/wings/system.Version=<version>`.
